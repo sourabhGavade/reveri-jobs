@@ -2,7 +2,7 @@
     <div class="container"> 
         <!-- title start -->
         <div class="titleTop">
-            <h3>{{__('Latest')}} <span>{{__('Jobs')}}</span></h3>
+            <h2>{{__('Latest')}} <span>{{__('Jobs')}}</span></h2>
         </div>
         <!-- title end -->
 

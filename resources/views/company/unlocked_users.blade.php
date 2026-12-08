@@ -74,6 +74,8 @@
 
                         @endforeach
 
+                        @else
+                        @include('includes.empty_state', ['title' => __('No unlocked candidates yet'), 'text' => __('Candidates you unlock from CV search will appear here.')])
                         @endif
 
                     </ul>

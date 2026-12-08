@@ -47,6 +47,8 @@
                         <!-- job end --> 
                         @endif
                         @endforeach
+                        @else
+                        @include('includes.empty_state', ['title' => __('No applications yet'), 'text' => __('Candidates who apply to this job will appear here.')])
                         @endif
                     </ul>
                 </div>

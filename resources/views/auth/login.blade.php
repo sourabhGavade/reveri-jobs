@@ -10,20 +10,12 @@
     <div class="container">
         @include('flash::message')
             
+            @php($userType = old('candidate_or_employer', request('usertype')) === 'employer' ? 'employer' : 'candidate')
             <div class="useraccountwrap">
-                <div class="userccount">
-                    <h3 class="text-center mb-5" id="category">Please Select The Category</h3>
-                    <div class="userbtns">
-                        <ul class="nav nav-tabs">
-                            
-                            <li class="nav-item col-6"><a class="nav-link candidate active" id="candidate_btn" >{{__('Candidate')}}</a></li>
-                            <li class="nav-item col-6"><a class="nav-link employer " id="employer_btn" >{{__('Employer')}}</a></li>
-                        </ul>
-                    </div>
-					
-					
+                <div class="userccount auth">
+                    @include('auth.partials.usertype_tabs')
                     <div class="tab-content">
-                        <div id="candidate" class="formpanel active">
+                        <div id="candidate" role="tabpanel" aria-labelledby="candidate_btn" class="formpanel{{ $userType == 'candidate' ? '' : ' d-none' }}">
                             <div class="socialLogin">
                                 <h5>{{__('Login with Social')}}</h5>
                                 <a href="{{ url('login/jobseeker/facebook')}}" class="fb"><i class="fa fa-facebook" aria-hidden="true"></i></a><a href="{{ url('login/jobseeker/twitter')}}" class="tw"><i class="fa fa-twitter" aria-hidden="true"></i></a> 
@@ -33,7 +25,7 @@
                                 <input type="hidden" name="candidate_or_employer" value="candidate" />
                                 <div class="formpanel">
                                     <div class="formrow{{ $errors->has('email') ? ' has-error' : '' }}">
-                                        <input id="email" type="email" class="form-control" name="email" value="{{ old('email') }}" required autofocus placeholder="{{__('Email Address')}}">
+                                        <input type="email" class="form-control" name="email" value="{{ old('email') }}" required autocomplete="email" placeholder="{{__('Email Address')}}">
                                         @if ($errors->has('email'))
                                         <span class="help-block">
                                             <strong>{{ $errors->first('email') }}</strong>
@@ -59,7 +51,7 @@
                             <div class="newuser"><i class="fa fa-user" aria-hidden="true"></i> {{__('Forgot Your Password')}}? <a href="{{ route('password.request') }}">{{__('Click here')}}</a></div>
                             <!-- sign up form end-->
                         </div>
-                        <div id="employer" class="formpanel d-none">
+                        <div id="employer" role="tabpanel" aria-labelledby="employer_btn" class="formpanel{{ $userType == 'employer' ? '' : ' d-none' }}">
                             <div class="socialLogin">
                                         <h5>{{__('Login with Social')}}</h5>
                                         <a href="{{ url('login/employer/facebook')}}" class="fb"><i class="fa fa-facebook" aria-hidden="true"></i></a> <a href="{{ url('login/employer/twitter')}}" class="tw"><i class="fa fa-twitter" aria-hidden="true"></i></a> </div>
@@ -68,7 +60,7 @@
                                 <input type="hidden" name="candidate_or_employer" value="employer" />
                                 <div class="formpanel">
                                     <div class="formrow{{ $errors->has('email') ? ' has-error' : '' }}">
-                                        <input id="email" type="email" class="form-control" name="email" value="{{ old('email') }}" required autofocus placeholder="{{__('Email Address')}}">
+                                        <input type="email" class="form-control" name="email" value="{{ old('email') }}" required autocomplete="email" placeholder="{{__('Email Address')}}">
                                         @if ($errors->has('email'))
                                         <span class="help-block">
                                             <strong>{{ $errors->first('email') }}</strong>
@@ -94,7 +86,7 @@
                             <div class="newuser"><i class="fa fa-user" aria-hidden="true"></i> {{__('Forgot Your Password')}}? <a href="{{ route('company.password.request') }}">{{__('Click here')}}</a></div>
                             <!-- sign up form end-->
                         </div>                            
-                        <div class="newuser"><i class="fa fa-user" aria-hidden="true"></i> {{__('New User')}}? <a href="{{route('register')}}">{{__('Register Here')}}</a></div>
+                        <div class="newuser"><i class="fa fa-user" aria-hidden="true"></i> {{__('New User')}}? <a href="{{route('register', ['usertype' => $userType])}}" data-usertype-link>{{__('Register Here')}}</a></div>
 
                     </div>
                     <!-- login form -->
@@ -130,26 +122,6 @@
             }    
         }
         
-        $('#candidate_btn').click(function(){
-            $(this).addClass('active')
-            $(this).parent().removeClass('col-6')
-            $(this).parent().addClass('col-6')
-            // $('#employer_btn').addClass('d-none')
-            $('#category').addClass('d-none')
-            $('#employer').addClass('d-none')
-            $('#candidate').removeClass('d-none')
-            $('#employer_btn').removeClass('active')
-        });
-        $('#employer_btn').click(function(){
-            $(this).addClass('active')
-            $(this).parent().removeClass('col-6')
-            $(this).parent().addClass('col-6')
-            // $('#candidate_btn').addClass('d-none')
-            $('#category').addClass('d-none')
-            $('#candidate').addClass('d-none')
-            $('#employer').removeClass('d-none')
-            $('#candidate_btn').removeClass('active')
-        });
     </script>
 @endpush
 @include('includes.footer')

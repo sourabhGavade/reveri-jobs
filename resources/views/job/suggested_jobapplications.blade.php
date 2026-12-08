@@ -66,6 +66,8 @@
                         <!-- job end --> 
                         @endif
                         @endforeach
+                        @else
+                        @include('includes.empty_state', ['title' => __('No suggested candidates yet')])
                         @endif
                     </ul>
                 </div>

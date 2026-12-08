@@ -384,6 +384,9 @@ class UserController extends Controller
             $users = User::with('industry', 'careerLevel')->withCount(['profileCvs']);
         }
 
+        if ($request->get('status') === 'pending') {
+            $users->pendingApproval();
+        }
         if ($request->has('id') && !empty($request->id)) {
             $users->where('users.id', 'like', "{$request->get('id')}");
         }

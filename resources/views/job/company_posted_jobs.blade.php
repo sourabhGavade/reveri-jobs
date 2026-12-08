@@ -46,6 +46,8 @@
                         <!-- job end --> 
                         @endif
                         @endforeach
+                        @else
+                        @include('includes.empty_state', ['title' => __('You haven’t posted any jobs yet'), 'text' => __('Post a job to start receiving applications.')])
                         @endif
                     </ul>
 					

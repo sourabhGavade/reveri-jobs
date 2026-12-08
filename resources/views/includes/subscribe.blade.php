@@ -18,8 +18,8 @@
 		   
 		   
 		  <div class="input-group">
-		  <input type="text" class="form-control" placeholder="{{__('Name')}}" name="name" id="name" required="required">
-			<input type="text" class="form-control" placeholder="{{__('Email')}}" name="email" id="email" required="required">
+		  <input type="text" class="form-control" placeholder="{{__('Name')}}" aria-label="{{__('Name')}}" name="name" id="name" required="required" autocomplete="name">
+			<input type="email" class="form-control" placeholder="{{__('Email')}}" aria-label="{{__('Email')}}" name="email" id="email" required="required" autocomplete="email">
 		  <div class="input-group-append">
 			<button class="btn btn-default" type="button" id="send_subscription_form">{{__('Subscribe')}}</button>			  
 		  </div>

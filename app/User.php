@@ -5,6 +5,8 @@ namespace App;
 use Auth;
 use App\JobSkill;
 use App\CompanyMessage;
+use App\Mail\UserApprovedMailable;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use App\Traits\CountryStateCity;
@@ -16,6 +18,22 @@ class User extends Authenticatable
     use Notifiable;
     use CountryStateCity;
     use CommonUserFunctions;
+
+    protected static function booted()
+    {
+        // Activating a candidate in the admin panel is the approval step: tell them.
+        static::updated(function ($user) {
+            if ($user->wasChanged('is_active') && $user->is_active) {
+                rescue(fn () => Mail::send(new UserApprovedMailable($user)));
+            }
+        });
+    }
+
+    /** Candidates who finished the registration form and wait for an admin to activate them. */
+    public function scopePendingApproval($query)
+    {
+        return $query->where('users.is_active', 0)->whereNotNull('users.industry_id')->where('users.industry_id', '!=', '');
+    }
 
     /**
      * The attributes that are mass assignable.

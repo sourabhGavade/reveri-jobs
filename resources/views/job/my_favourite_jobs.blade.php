@@ -42,6 +42,8 @@
                         <!-- job end --> 
                         @endif
                         @endforeach
+                        @else
+                        @include('includes.empty_state', ['title' => __('No saved jobs yet'), 'text' => __('Tap Add to Favourite on a job to keep it here.')])
                         @endif
                     </ul>
                 </div>

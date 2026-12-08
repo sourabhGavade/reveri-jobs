@@ -4,7 +4,7 @@
 @include('includes.header') 
 <!-- Header end --> 
 <!-- Inner Page Title start --> 
-@include('includes.inner_page_title', ['page_title'=>__('Job Detail')]) 
+@include('includes.inner_page_title', ['page_title' => $job->title, 'breadcrumbs' => [__('Jobs') => route('job.list')]]) 
 <!-- Inner Page Title end -->
 @include('flash::message')
 @include('includes.inner_top_search')

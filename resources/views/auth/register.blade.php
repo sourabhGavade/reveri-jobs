@@ -22,22 +22,16 @@
 
         
 
+           @php($userType = old('candidate_or_employer', request('usertype')) === 'employer' ? 'employer' : 'candidate')
+
            <div class="useraccountwrap">
 
-                <div class="userccount">
-                    <h3 class="text-center mb-5" id="category">Please Select The Category</h3>
-                    <div class="userbtns">
-
-                        <ul class="nav nav-tabs">
-                            <li class="nav-item col-6"><a class="nav-link candidate " id="candidate_btn" >{{__('Candidate')}}</a></li>
-                            <li class="nav-item col-6"><a class="nav-link employer " id="employer_btn" >{{__('Employer')}}</a></li>
-                        </ul>
-
-                    </div>
+                <div class="userccount auth">
+                    @include('auth.partials.usertype_tabs')
 
                     <div class="tab-content">
 
-                        <div id="candidate" class="formpanel d-none">
+                        <div id="candidate" role="tabpanel" aria-labelledby="candidate_btn" class="formpanel{{ $userType == 'candidate' ? '' : ' d-none' }}">
 
                             <form class="form-horizontal candidate_form" method="POST" action="{{ route('register') }}">
 
@@ -45,39 +39,13 @@
 
                                 <input type="hidden" name="candidate_or_employer" value="candidate" />
 
-                                <div class="formrow{{ $errors->has('first_name') ? ' has-error' : '' }}">
-                                    <label for="">{{__('First Name')}} <b class="text-danger">*</b></label>
-                                    <input type="text" name="first_name" class="form-control" required="required" placeholder="{{__('First Name')}}" value="{{old('first_name')}}">
-
+                                <div class="formrow{{ $errors->has('name') ? ' has-error' : '' }}">
+                                    <label for="candidate_name">{{__('Name')}} <b class="text-danger">*</b></label>
+                                    <input type="text" id="candidate_name" name="name" class="form-control" required maxlength="150" autocomplete="name" placeholder="{{__('Full Name')}}" value="{{old('name')}}">
                                 </div>
-                                    
-                                @if ($errors->has('first_name'))
+                                @if ($errors->has('name'))
                                     <div class="help-block mb-3">
-                                        <strong style="color:red;font-weight:600;">{{ $errors->first('first_name') }}</strong>
-                                    </div>
-                                @endif
-
-                                <div class="formrow{{ $errors->has('middle_name') ? ' has-error' : '' }}">
-                                    <label for="">{{__('Middle Name')}}</label>
-                                    <input type="text" name="middle_name" class="form-control" placeholder="{{__('Middle Name')}}" value="{{old('middle_name')}}">
-
-                                </div>
-                                    
-                                @if ($errors->has('middle_name'))
-                                    <div class="help-block mb-3">
-                                        <strong style="color:red;font-weight:600;">{{ $errors->first('middle_name') }}</strong>
-                                    </div>
-                                @endif
-
-                                <div class="formrow{{ $errors->has('last_name') ? ' has-error' : '' }}">
-                                    <label for="">{{__('Last Name')}} <b class="text-danger">*</b></label>
-                                    <input type="text" name="last_name" class="form-control" required="required" placeholder="{{__('Last Name')}}" value="{{old('last_name')}}">
-
-                                </div>
-                                    
-                                @if ($errors->has('last_name'))
-                                    <div class="help-block mb-3">
-                                        <strong style="color:red;font-weight:600;">{{ $errors->first('last_name') }}</strong>
+                                        <strong style="color:red;font-weight:600;">{{ $errors->first('name') }}</strong>
                                     </div>
                                 @endif
 
@@ -92,11 +60,21 @@
                                     </div>
                                 @endif
                                 
+                                <div class="formrow{{ $errors->has('mobile_num') ? ' has-error' : '' }}">
+                                    <label for="candidate_mobile">{{__('Mobile')}} <b class="text-danger">*</b></label>
+                                    <input type="tel" id="candidate_mobile" name="mobile_num" class="form-control" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel-national" placeholder="{{__('10-digit mobile number')}}" value="{{old('mobile_num')}}">
+                                </div>
+                                @if ($errors->has('mobile_num'))
+                                    <div class="help-block mb-3">
+                                        <strong style="color:red;font-weight:600;">{{ $errors->first('mobile_num') }}</strong>
+                                    </div>
+                                @endif
+
                                 <div class="formrow{{ $errors->has('password') ? ' has-error' : '' }} input-group mb-3">
                                     <label for="" class="w-100">{{__('Password')}} <b class="text-danger">*</b></label>
                                     <input type="password" class="form-control d-block" id="candidatepassword" name="password" value="" required placeholder="{{__('Password')}}" aria-describedby="basic-addon1">
                                     <div class="input-group-append">
-                                        <span class="input-group-text" id="basic-addon1" onclick="showPassword('candidate','normal')" style="cursor:pointer;"><i class="fa fa-eye-slash"></i></span>
+                                        <button type="button" class="input-group-text" id="basic-addon1" onclick="showPassword('candidate','normal')" aria-label="{{__('Show password')}}"><i class="fa fa-eye-slash"></i></button>
                                     </div>
                                 </div>
                                 @if ($errors->has('password'))
@@ -109,7 +87,7 @@
                                     <label for="" class="w-100">{{__('Password Confirmation')}} <b class="text-danger">*</b></label>
                                       <input type="password" class="form-control" id="candidatepassword_confirmation" name="password_confirmation" required placeholder="{{__('Password Confirmation')}}" aria-describedby="basic-addon4">
                                       <div class="input-group-append">
-                                        <span class="input-group-text" id="basic-addon4" onclick="showPassword('candidate','confirm')" style="cursor:pointer;"><i class="fa fa-eye-slash"></i></span>
+                                        <button type="button" class="input-group-text" id="basic-addon4" onclick="showPassword('candidate','confirm')" aria-label="{{__('Show password')}}"><i class="fa fa-eye-slash"></i></button>
                                       </div>
                                 </div>
                                 @if ($errors->has('password_confirmation'))
@@ -135,13 +113,12 @@
 
                                     
 
-                                    <input type="checkbox" value="1" name="is_subscribed" {{$is_checked}} />{{__('Subscribe to news letter')}}
+                                    <label class="checkrow"><input type="checkbox" value="1" name="is_subscribed" {{$is_checked}} /> {{__('Subscribe to news letter')}}</label>
                                     
                                     @if ($errors->has('is_subscribed')) <span class="help-block"> <strong>{{ $errors->first('is_subscribed') }}</strong> </span> @endif </div>
 
                                 <div class="formrow{{ $errors->has('terms_of_use') ? ' has-error' : '' }}">
-                                    <input type="checkbox" required value="1" name="terms_of_use" />
-                                    <a href="{{url('cms/terms-of-use')}}">{{__('I accept Terms of Use')}}</a>
+                                    <label class="checkrow"><input type="checkbox" required value="1" name="terms_of_use" /> <a href="{{route('terms_conditions')}}" target="_blank" rel="noopener">{{__('I accept Terms of Use')}}</a></label>
                                 </div>
                                 @if ($errors->has('terms_of_use'))
                                     <div class="help-block mb-3">
@@ -149,17 +126,22 @@
                                     </div>
                                 @endif
                                 <div class="row justify-content-center">
-                                    <div id="recaptcha-container" class="my-3" data-callback="recaptchaCallback"></div>
+                                    <div class="my-3">{!! NoCaptcha::display() !!}</div>
+                                @if ($errors->has('g-recaptcha-response'))
+                                    <div class="help-block mb-3">
+                                        <strong style="color:red;font-weight:600;">{{ $errors->first('g-recaptcha-response') }}</strong>
+                                    </div>
+                                @endif
                                 </div>
                              
 
-                                <input type="submit" class="btn" id="candidate_form" disabled value="{{__('Register')}}">
+                                <input type="submit" class="btn" id="candidate_form" value="{{__('Register')}}">
 
                             </form>
 
                         </div>
 
-                        <div id="employer" class="formpanel d-none">
+                        <div id="employer" role="tabpanel" aria-labelledby="employer_btn" class="formpanel{{ $userType == 'employer' ? '' : ' d-none' }}">
 
                             <form class="form-horizontal employer_form" method="POST" action="{{ route('company.register') }}">
 
@@ -194,7 +176,7 @@
                                     <label for="" class="w-100">{{__('Password')}} <b class="text-danger">*</b></label>
                                       <input type="password" class="form-control" id="employerpassword" name="password" value="" required placeholder="{{__('Password')}}" aria-describedby="basic-addon2">
                                       <div class="input-group-append">
-                                        <span class="input-group-text" id="basic-addon2" onclick="showPassword('employer','normal')" style="cursor:pointer;"><i class="fa fa-eye-slash"></i></span>
+                                        <button type="button" class="input-group-text" id="basic-addon2" onclick="showPassword('employer','normal')" aria-label="{{__('Show password')}}"><i class="fa fa-eye-slash"></i></button>
                                       </div>
                                 </div>
                                 
@@ -208,7 +190,7 @@
                                     <label for="" class="w-100">{{__('Password Confirmation')}} <b class="text-danger">*</b></label>
                                       <input type="password" class="form-control" id="employerpassword_confirmation" name="password_confirmation" value="" required placeholder="{{__('Password Confirmation')}}" aria-describedby="basic-addon3">
                                       <div class="input-group-append">
-                                        <span class="input-group-text" id="basic-addon3" onclick="showPassword('employer','confirm')" style="cursor:pointer;"><i class="fa fa-eye-slash"></i></span>
+                                        <button type="button" class="input-group-text" id="basic-addon3" onclick="showPassword('employer','confirm')" aria-label="{{__('Show password')}}"><i class="fa fa-eye-slash"></i></button>
                                       </div>
                                 </div>
                                 
@@ -234,13 +216,12 @@
 
                                     
 
-                                    <input type="checkbox" value="1" name="is_subscribed" {{$is_checked}} />{{__('Subscribe to news letter')}}
+                                    <label class="checkrow"><input type="checkbox" value="1" name="is_subscribed" {{$is_checked}} /> {{__('Subscribe to news letter')}}</label>
 
                                     @if ($errors->has('is_subscribed')) <span class="help-block"> <strong>{{ $errors->first('is_subscribed') }}</strong> </span> @endif </div>
 
                                 <div class="formrow{{ $errors->has('terms_of_use') ? ' has-error' : '' }}">
-                                    <input type="checkbox" required value="1" name="terms_of_use" />
-                                    <a href="{{url('terms-of-use')}}">{{__('I accept Terms of Use')}}</a>
+                                    <label class="checkrow"><input type="checkbox" required value="1" name="terms_of_use" /> <a href="{{route('recruiter-terms')}}" target="_blank" rel="noopener">{{__('I accept Terms of Use')}}</a></label>
                                 </div>
                                 
                                 @if ($errors->has('terms_of_use'))
@@ -264,7 +245,7 @@
 
                     <!-- sign up form -->
 
-                    <div class="newuser"><i class="fa fa-user" aria-hidden="true"></i> {{__('Have Account')}}? <a href="{{route('login')}}">{{__('Sign in')}}</a></div>
+                    <div class="newuser"><i class="fa fa-user" aria-hidden="true"></i> {{__('Have Account')}}? <a href="{{route('login', ['usertype' => $userType])}}" data-usertype-link>{{__('Sign in')}}</a></div>
 
                     <!-- sign up form end--> 
 
@@ -382,43 +363,15 @@
             }
         }
         
-        function handleCandidateBtn() {
-            localStorage.setItem('type','candidate');
-            $(this).addClass('active')
-            $(this).parent().removeClass('col-6')
-            $(this).parent().addClass('col-12')
-            $('#employer_btn').addClass('d-none')
-            $('#category').addClass('d-none')
-            $('#candidate').removeClass('d-none');
-            render('can');
-        }
-        function handleEmployerBtn() {
-            localStorage.setItem('type','employer');
-            $(this).addClass('active')
-            $(this).parent().removeClass('col-6')
-            $(this).parent().addClass('col-12')
-            $('#candidate_btn').addClass('d-none')
-            $('#category').addClass('d-none')
-            $('#employer').removeClass('d-none')
-            render('emp');
-        }
-
-        $(document).ready(function () {
-            if(localStorage.getItem('type') == 'candidate'){
-                handleCandidateBtn();
-            } else if(localStorage.getItem('type') == 'employer') {
-                handleEmployerBtn();
+        // Bound before DOM ready so the initial tab (fired by the partial) is caught too.
+        var employerCaptchaRendered = false;
+        $(document).on('usertype:change', function (e, type) {
+            if (type === 'candidate') {
+                window.gtag && gtag('event', 'view_candidate_signup');
+            } else if (!employerCaptchaRendered) {
+                employerCaptchaRendered = true;
+                render('emp');
             }
-        });
-
-
-        $('#candidate_btn').click(function(){
-            handleCandidateBtn();
-        });
-
-
-        $('#employer_btn').click(function(){
-            handleEmployerBtn()
         });
     </script>
 @endpush

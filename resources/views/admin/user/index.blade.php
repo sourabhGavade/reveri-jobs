@@ -52,7 +52,7 @@
                                             <td><input type="text" class="form-control" name="job_position" id="job_position" autocomplete="off"></td>
                                             <td><input type="text" class="form-control" name="industry" id="industry" autocomplete="off"></td>
                                             <td><select class="form-control" name="cvStatus" id="cvStatus"><option value="">All</option><option value="Active">Uploaded</option><option value="Inactive">Not Uploaded</option></select></td>
-                                            <td></td>
+                                            <td><select class="form-control" name="status" id="status"><option value="">All</option><option value="pending" {{ request('status') === 'pending' ? 'selected' : '' }}>Pending approval</option></select></td>
                                         </tr>
                                         <tr role="row" class="heading"> 
                                             <th><input type="checkbox" id="select-all-2" ></th>
@@ -90,7 +90,8 @@
                 created_at: $('input[name=created_at]').val(),
                 job_position: $('input[name=job_position]').val(),
                 industry: $('input[name=industry]').val(),
-                cvStatus: $('#cvStatus').val()
+                cvStatus: $('#cvStatus').val(),
+                status: $('#status').val()
             };
         }
 
@@ -192,7 +193,7 @@
             oTable.draw();
             e.preventDefault();
         });
-       $('#cvStatus').on('change', function (e) {
+       $('#cvStatus, #status').on('change', function (e) {
             oTable.draw();
             e.preventDefault(); 
         });

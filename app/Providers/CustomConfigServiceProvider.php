@@ -36,7 +36,7 @@ class CustomConfigServiceProvider extends ServiceProvider
                 'sendmail' => $settings->mail_sendmail,
                 'pretend' => $settings->mail_pretend
             ];
-            $this->app['config']['services'] = [
+            $this->app['config']['services'] = array_merge($this->app['config']['services'] ?? [], [ // merge: keep config/services.php entries (google_analytics)
                 'mailgun' => [
                     'domain' => $settings->mailgun_domain,
                     'secret' => $settings->mailgun_secret,
@@ -52,7 +52,7 @@ class CustomConfigServiceProvider extends ServiceProvider
                     'secret' => $settings->ses_secret,
                     'region' => $settings->ses_region, // e.g. us-east-1
                 ],
-            ];
+            ]);
 
 
             $this->app['config']['captcha'] = [
@@ -60,7 +60,7 @@ class CustomConfigServiceProvider extends ServiceProvider
                 'secret' => $settings->nocaptcha_secret,
                 'options' => ['timeout' => 2.0,],
             ];
-            $this->app['config']['services'] = [
+            $this->app['config']['services'] = array_merge($this->app['config']['services'] ?? [], [ // merge: keep config/services.php entries (google_analytics)
                 'facebook' => [
                     'client_id' => $settings->facebook_app_id,
                     'client_secret' => $settings->facebeek_app_secret,
@@ -76,7 +76,7 @@ class CustomConfigServiceProvider extends ServiceProvider
                     'client_secret' => $settings->google_app_secret,
                     'redirect' => url('login/jobseeker/google/callback'),
                 ],
-            ];
+            ]);
             $this->app['config']['paypal'] = [
                 'client_id' => env('PAYPAL_CLIENT_ID', $settings->paypal_client_id),
                 'secret' => env('PAYPAL_SECRET', $settings->paypal_secret),

@@ -36,6 +36,8 @@
                         </li>
                         <!-- job end --> 
                         @endforeach
+                        @else
+                        @include('includes.empty_state', ['title' => __('No followers yet')])
                         @endif
                     </ul>
                 </div>

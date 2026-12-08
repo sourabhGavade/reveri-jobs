@@ -30,7 +30,7 @@ class UserRegisteredMailable extends Mailable
     public function build()
     {
         return $this->to(config('mail.recieve_to.address'), config('mail.recieve_to.name'))
-                        ->subject('Job Seeker "' . $this->user->name . '" has been registered on "' . config('app.name'))
+                        ->subject('Job Seeker "' . $this->user->name . '" has been registered on ' . config('mail.from.name'))
                         ->view('emails.user_registered_message')
                         ->with(
                                 [

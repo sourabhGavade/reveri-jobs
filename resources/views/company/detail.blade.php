@@ -10,7 +10,7 @@
 
 <!-- Inner Page Title start -->
 
-@include('includes.inner_page_title', ['page_title'=>__('Company Detail')])
+@include('includes.inner_page_title', ['page_title' => $company->name, 'breadcrumbs' => [__('Companies') => route('company.listing')]])
 
 <!-- Inner Page Title end -->
 

@@ -30,3 +30,8 @@ Homestead.json
 auth.json
 
 test/*
+
+database-backups/*
+# Database exports (contain personal data and credentials)
+*.sql
+reveri-jobs-update-08_12_2026.zip

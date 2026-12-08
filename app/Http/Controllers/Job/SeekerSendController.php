@@ -29,7 +29,7 @@ class SeekerSendController extends Controller
      */
     public function __construct()
     {
-        $this->middleware('auth');
+        $this->middleware(['auth', 'candidate.approved']);
     }
     public function all_messages()
     {

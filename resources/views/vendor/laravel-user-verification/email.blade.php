@@ -1,11 +1,7 @@
 @extends('admin.layouts.email_template')
 @section('content')
 @php
-if(auth('company')->check()){
-$link = route('company.email-verification.check', $user->verification_token);
-}elseif(auth()->check()){
-$link = route('email-verification.check', $user->verification_token);
-}
+$link = route($user instanceof \App\Company ? 'company.email-verification.check' : 'email-verification.check', $user->verification_token);
 @endphp
 <table border="0" cellpadding="0" cellspacing="0" class="force-row" style="width: 100%;    border-bottom: solid 1px #ccc;">
     <tr>

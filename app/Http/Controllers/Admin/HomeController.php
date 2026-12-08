@@ -33,7 +33,7 @@ class HomeController extends Controller
         $today = Carbon::now();
         $totalActiveUsers = User::where('is_active', 1)->count();
         $totalVerifiedUsers = User::where('verified', 1)->count();
-        $totalTodaysUsers = User::where('created_at', 'like', $today->toDateString() . '%')->count();
+        $totalPendingUsers = User::pendingApproval()->count();
         $Suggested_company = Suggested_request::pluck('company_id');
         $Suggested_request = Company::orderBy('id', 'DESC')->whereIn('id',$Suggested_company->toArray())->take(25)->get();
         $recentUsers = User::orderBy('id', 'DESC')->take(25)->get();
@@ -44,7 +44,7 @@ class HomeController extends Controller
         return view('admin.home')
                         ->with('totalActiveUsers', $totalActiveUsers)
                         ->with('totalVerifiedUsers', $totalVerifiedUsers)
-                        ->with('totalTodaysUsers', $totalTodaysUsers)
+                        ->with('totalPendingUsers', $totalPendingUsers)
                         ->with('recentUsers', $recentUsers)
                         ->with('Suggested_request', $Suggested_request)
                         ->with('totalActiveJobs', $totalActiveJobs)

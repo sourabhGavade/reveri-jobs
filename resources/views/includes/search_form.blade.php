@@ -1,5 +1,5 @@
 @if(Auth::guard('company')->check())
-<h3 class="seekertxt">{{__('We are food consultants who will help you find the right Job')}}. <span>{{__('Search Jobseekers Today')}}.</span></h3>
+<h1 class="seekertxt">{{__('We are food consultants who will help you find the right Job')}}. <span>{{__('Search Jobseekers Today')}}.</span></h1>
 <form action="{{route('job.seeker.list')}}" method="get">
     <div class="searchbar">
 		<div class="srchbox seekersrch">		
@@ -16,7 +16,7 @@
     </div>
 </form>
 @else
-<h3>{{__('We are food consultants who will help you find the right Job')}}</h3>
+<h1>{{__('We are food consultants who will help you find the right Job')}}</h1>
 <form action="{{route('job.list')}}" method="get">
     <div class="searchbar">
 		<div class="srchbox">

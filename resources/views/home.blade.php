@@ -19,7 +19,7 @@
             <div class="col-lg-9">
 				@if(Auth::user()->mobile_num==null)
 				<div class="container">
-					<p class="my-2" style="color: #e83f6f;"><b>Please update your profile first.</b></p>
+					<p class="alert alert-warning my-2">Please update your profile first.</p>
 				</div>
 				
 				@endif
@@ -29,7 +29,7 @@
 				    {
 				?>
 				<div class="container">
-				    <p class="my-2" style="color: #e83f6f;"><b>Please upload CV for making your profile visible to companies.</p>
+				    <p class="alert alert-warning my-2">Please upload CV for making your profile visible to companies.</p>
 				</div>
 				<?php } ?>
 		<div class="profileban">
@@ -44,7 +44,7 @@
 								<h4>{{auth()->user()->name}}</h4> 
 								<h6><i class="fa fa-map-marker" aria-hidden="true"></i> {{Auth::user()->getLocation()}}</h6>
 							</div>
-							<div class="col-lg-5"><div class="editbtbn"><a href="{{ route('my.profile') }}"><i class="fas fa-pencil-alt" aria-hidden="true"></i> Edit Profile</a>
+							<div class="col-lg-5"><div class="editbtbn"><a href="{{ route('my.profile') }}"><i class="fa fa-pencil" aria-hidden="true"></i> {{__('Edit Profile')}}</a>
 						</div></div>
 						</div>
 

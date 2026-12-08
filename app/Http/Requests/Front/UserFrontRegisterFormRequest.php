@@ -28,30 +28,30 @@ class UserFrontRegisterFormRequest extends Request
     {
 
         return [
-            'first_name' => 'required|max:80',
-            'middle_name' => 'max:80',
-            'last_name' => 'required|max:80',
-            'email' => ['required', 'email', 'max:100', 'unique:users,email',new CheckDisposableEmail()],
-            'password' => 'required|confirmed|min:6|max:50',
+            'name' => 'required|string|max:150',
+            'email' => ['required', 'email', 'max:100', 'unique:users,email', new CheckDisposableEmail()],
+            'mobile_num' => ['required', 'regex:/^[6-9]\d{9}$/', 'unique:users,mobile_num'],
+            'password' => 'required|confirmed|min:8|max:50',
             'terms_of_use' => 'required',
-            //'g-recaptcha-response' => 'required|captcha',
+            'g-recaptcha-response' => 'required|captcha',
         ];
     }
 
     public function messages()
     {
         return [
-            'first_name.required' => __('First Name is required'),
-            'middle_name.required' => __('Middle Name is required'),
-            'last_name.required' => __('Last Name is required'),
+            'name.required' => __('Name is required'),
             'email.required' => __('Email is required'),
             'email.email' => __('The email must be a valid email address'),
             'email.unique' => __('This Email has already been taken'),
+            'mobile_num.required' => __('Mobile number is required'),
+            'mobile_num.regex' => __('Enter a valid 10-digit mobile number'),
+            'mobile_num.unique' => __('This mobile number is already registered'),
             'password.required' => __('Password is required'),
-            'password.min' => __('The password should be more than 3 characters long'),
+            'password.min' => __('The password must be at least 8 characters long'),
             'terms_of_use.required' => __('Please accept terms of use'),
-            //'g-recaptcha-response.required' => __('Please verify that you are not a robot'),
-            //'g-recaptcha-response.captcha' => __('Captcha error! try again later or contact site admin'),
+            'g-recaptcha-response.required' => __('Please verify that you are not a robot'),
+            'g-recaptcha-response.captcha' => __('Captcha error! try again later or contact site admin'),
         ];
     }
 

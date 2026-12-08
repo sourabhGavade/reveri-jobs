@@ -128,6 +128,9 @@ include_once($real_path . 'site_user.php');
 /* * ******** User Auth ************ */
 
 Auth::routes();
+Route::get('register/profile', 'Auth\RegisterProfileController@create')->name('register.profile');
+Route::post('register/profile', 'Auth\RegisterProfileController@store');
+Route::get('register/pending', 'Auth\RegisterProfileController@pending')->name('register.pending');
 
 /* * ******** Company Auth ************ */
 

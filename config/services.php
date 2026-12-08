@@ -29,4 +29,7 @@ return [
         'key' => env('STRIPE_KEY'),
         'secret' => env('STRIPE_SECRET'),
     ],
+    // GA4. Set GA_MEASUREMENT_ID only in production .env, so local visits aren't tracked.
+    'google_analytics' => ['id' => env('GA_MEASUREMENT_ID')],
+
 ];

@@ -94,7 +94,7 @@ use AuthenticatesUsers;
                     //'provider' => $provider,
                     //'provider_id' => $user->getId(),
                     'password' => bcrypt($str),
-                    'is_active' => 1,
+                    'is_active' => 0, // needs admin approval, like the sign-up form
                     'verified' => 1,
         ]);
     }

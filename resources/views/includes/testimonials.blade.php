@@ -3,7 +3,7 @@
         <!-- title start -->
         <div class="titleTop">
             <div class="subtitle">{{__('Testimonials')}}</div>
-            <h3 class="mt-4">{{__('Success')}} <span>{{__('Stories')}}</span></h3>
+            <h2>{{__('Success')}} <span>{{__('Stories')}}</span></h2>
         </div>
         <!-- title end -->
 

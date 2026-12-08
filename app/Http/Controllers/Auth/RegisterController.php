@@ -9,10 +9,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Foundation\Auth\RegistersUsers;
 use Jrean\UserVerification\Traits\VerifiesUsers;
-use Jrean\UserVerification\Facades\UserVerification;
 use App\Http\Requests\Front\UserFrontRegisterFormRequest;
 use Illuminate\Auth\Events\Registered;
-use App\Events\UserRegistered;
 
 class RegisterController extends Controller
 {
@@ -49,25 +47,22 @@ use RegistersUsers;
 
     public function register(UserFrontRegisterFormRequest $request)
     {
+        $name = trim(preg_replace('/\s+/', ' ', $request->input('name')));
+        [$firstName, $lastName] = array_pad(explode(' ', $name, 2), 2, null);
+
         $user = new User();
-        $user->first_name = $request->input('first_name');
-        $user->middle_name = $request->input('middle_name');
-        $user->last_name = $request->input('last_name');
+        $user->first_name = $firstName;
+        $user->last_name = $lastName;
+        $user->name = $name;
         $user->email = $request->input('email');
+        $user->mobile_num = $request->input('mobile_num');
         $user->password = bcrypt($request->input('password'));
-        $user->is_active = 1;
+        $user->is_active = 0; // stays inactive until an admin approves the candidate
         $user->verified = 1;
         $user->save();
-        /*         * *********************** */
-        $user->name = $user->getName();
-        $user->update();
-        /*         * *********************** */
         event(new Registered($user));
-        event(new UserRegistered($user));
         $this->guard()->login($user);
-        UserVerification::generate($user);
-        UserVerification::send($user, 'User Verification', config('mail.recieve_to.address'), config('mail.recieve_to.name'));
-        return $this->registered($request, $user) ?: redirect($this->redirectPath());
+        return redirect()->route('register.profile')->with('ga_events', [['sign_up', ['method' => 'email']]]);
     }
 
 }

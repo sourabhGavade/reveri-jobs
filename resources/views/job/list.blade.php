@@ -133,7 +133,9 @@
 
                         <!-- job end --> 
 
-                        @endforeach @endif
+                        @endforeach @else
+                        <li class="empty-state"><h3>{{__('No jobs match your search')}}</h3><p>{{__('Try fewer filters or a different keyword, or save a job alert to hear about new openings.')}}</p></li>
+                        @endif
 
 						
 
@@ -169,7 +171,7 @@
 
                                 <div class="showreslt">
 
-                                    {{__('Showing Pages')}} : {{ $jobs->firstItem() }} - {{ $jobs->lastItem() }} {{__('Total')}} {{ $jobs->total() }}
+                                    @if($jobs->total()){{__('Showing Pages')}} : {{ $jobs->firstItem() }} - {{ $jobs->lastItem() }} {{__('Total')}} {{ $jobs->total() }}@endif
 
                                 </div>
 

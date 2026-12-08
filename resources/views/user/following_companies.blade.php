@@ -38,6 +38,8 @@
                         </li>
                         <!-- job end --> 
                         @endforeach
+                        @else
+                        @include('includes.empty_state', ['title' => __('You aren’t following any companies yet')])
                         @endif
                     </ul>
                 </div>

@@ -18,11 +18,11 @@
         <!-- END PAGE HEADER-->
         <div class="row">
             <div class="col-md-6 col-sm-6">
-                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12"> <a class="dashboard-stat dashboard-stat-v2 green" href="#">
+                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12"> <a class="dashboard-stat dashboard-stat-v2 green" href="{{ route('list.users', ['status' => 'pending']) }}">
                         <div class="visual"> <i class="fa fa-user"></i> </div>
                         <div class="details">
-                            <div class="number"> <span data-counter="counterup" data-value="1349">{{ $totalTodaysUsers }}</span> </div>
-                            <div class="desc"> Todays Users </div>
+                            <div class="number"> <span data-counter="counterup" data-value="1349">{{ $totalPendingUsers }}</span> </div>
+                            <div class="desc"> Pending Approvals </div>
                         </div>
                     </a> </div>
                 <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12"> <a class="dashboard-stat dashboard-stat-v2 red" href="#">

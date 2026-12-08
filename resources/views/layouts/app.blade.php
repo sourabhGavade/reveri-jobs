@@ -11,8 +11,11 @@ if (!isset($seo)) {
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    @unless(str_contains($__env->yieldPushContent('metadetails'), '<title'))
+    {{-- Pages that push their own <title>/description via metadetails win; avoids duplicate tags. --}}
     <title> Reveri Jobs | {{$seo->seo_title ?? '' }}</title>
     <meta name="Description" content="{!! $seo->seo_description  !!}">
+    @endunless
     <meta name="Keywords" content="{!! $seo->seo_keywords !!}">
     <!--<meta name="author" content="John Doe">-->
     <!-- Fav Icon -->
@@ -27,8 +30,8 @@ if (!isset($seo)) {
     <link href="{{asset('/')}}css/font-awesome.css" rel="stylesheet">
     <!-- Custom Style -->
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-    <link href="{{asset('/')}}css/main.css" rel="stylesheet">
-    <link href="{{asset('/')}}css/custom-override.css" rel="stylesheet">
+    <link href="{{asset('css/main.css')}}?v={{ filemtime(public_path('css/main.css')) }}" rel="stylesheet">
+    <link href="{{asset('css/custom-override.css')}}?v={{ filemtime(public_path('css/custom-override.css')) }}" rel="stylesheet">
     @if((session('localeDir', 'ltr') == 'rtl'))
     <!-- Rtl Style -->
     <link href="{{asset('/')}}css/rtl-style.css" rel="stylesheet">
@@ -53,6 +56,7 @@ if (!isset($seo)) {
     
       gtag('config', 'G-DJSJ4YDS77');
     </script>
+    @include('includes.analytics')
 
     <!-- Meta Pixel Code -->
     <script>
@@ -104,6 +108,9 @@ if (!isset($seo)) {
         $(document).ready(function(){
             $(document).scrollTo('.has-error', 2000);
             });
+        // Mark the current page in the candidate/employer dashboard menu
+        $('.usernavdash a').filter(function(){ return this.href === location.href.split('#')[0]; })
+            .attr('aria-current', 'page').parent().addClass('active');
             function showProcessingForm(btn_id){
             $("#"+btn_id).val( 'Processing .....' );
             $("#"+btn_id).attr('disabled','disabled');

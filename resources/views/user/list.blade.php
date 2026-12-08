@@ -90,12 +90,12 @@
                                     </div>
                                     <div class="clearfix">
                                         <p class='mt-1'>
-                                            {{\App\CareerLevel::where('id',$jobSeeker->career_level_id)->first()->career_level}}
+                                            {{\App\CareerLevel::where('id',$jobSeeker->career_level_id)->first()?->career_level}}
                                         </p>
                                         @php $industry_id=explode(',',$jobSeeker->industry_id); @endphp
                                         <p class='mt-1'>
                                             @foreach($industry_id as $val)
-                                                {{\App\Industry::where('id',$val)->first()->industry}}
+                                                {{\App\Industry::where('id',$val)->first()?->industry}}
                                             @endforeach
                                         </p>
                                         @php $functional_area_id=explode(',',$jobSeeker->functional_area_id); @endphp

@@ -117,7 +117,7 @@ a {
 	-webkit-transition: 0.3s ease-in-out;
 	-ms-transition: 0.3s ease-in-out;
 	-moz-transition: 0.3s ease-in-out;
-	color: #17d27c;
+	color: #5e3079;
 }
 a:focus {
 	text-decoration: none;
@@ -163,7 +163,7 @@ select {
 .titleTop .subtitle {
 	font-size: 18px;
 	font-weight: 600;
-	color: #17d27c;
+	color: #3d7f29;
 	letter-spacing: 3px;
 }
 .titleTop h3 {
@@ -178,7 +178,7 @@ select {
 	margin-bottom: 30px;
 }
 .titleTop h3 span {
-	color: #5e2dfa;
+	color: #5e3079;
 	font-weight: 300;
 }
 /************************************************
@@ -333,7 +333,7 @@ h6 {
 	margin-right: 10px;
 }
 .mt-list-style-blue {
-	color: #5e2dfa;
+	color: #5e3079;
 }
 /*Buttons*/
 
@@ -347,7 +347,7 @@ h6 {
 	padding: 0 20px;
 }
 .mt-style-button1 .mt-style-button {
-	background: #5e2dfa;
+	background: #5e3079;
 	color: #fff;
 	border-radius: 3px;
 }
@@ -398,16 +398,16 @@ h6 {
 	text-decoration: none;
 }
 .mt-style-button2 .mt-style-button:hover {
-	background: #5e2dfa;
+	background: #5e3079;
 	color: #fff;
 	border-radius: 3px;
 	text-decoration: none;
 }
 .mt-style-button3 .mt-style-button:hover {
-	background: #5e2dfa;
+	background: #5e3079;
 	color: #fff;
 	border-radius: 3px;
-	border: 2px solid #5e2dfa;
+	border: 2px solid #5e3079;
 	text-decoration: none;
 }
 .mt-style-button41 .mt-style-button:hover {
@@ -478,7 +478,7 @@ h6 {
 	background: none;
 }
 .navbar-nav>li>a:hover, .navbar-nav>li:hover>a, .navbar-nav>li.active>a {
-	border-bottom-color: #5e2dfa;
+	border-bottom-color: #5e3079;
 }
 .navbar-default .navbar-nav>.open>a, .navbar-default .navbar-nav>.open>a:focus, .navbar-default .navbar-nav>.open>a:hover {
 	background-color: #fff;
@@ -503,7 +503,7 @@ h6 {
 	font-size: 14px;
 }
 .navbar-expand-lg .navbar-nav .dropdown-menu>li>a:hover {
-	background: #5e2dfa;
+	background: #5e3079;
 	color: #fff;
 }
 .navbar-collapse.in {
@@ -515,7 +515,7 @@ h6 {
 	padding: 0;
 }
 .navbar-expand-lg .navbar-nav .nav-link.register {
-	background: #5e2dfa;
+	background: #5e3079;
 	color: #fff;
 	padding:10px 18px;
 	border-radius: 40px;
@@ -607,7 +607,7 @@ h3.seekertxt span{color: #009c46;}
 	box-shadow:0px 20px 40px 5px rgb(0 0 0 / 20%);
 }
 .searchbar .btn {
-	background: #17d27c;
+	background: #3d7f29;
 	color: #fff;
 	border: none;
 	font-size: 16px;
@@ -636,7 +636,7 @@ h3.seekertxt span{color: #009c46;}
 	margin-right: 10px;
 }
 .getstarted a:hover {
-	background: #5e2dfa;
+	background: #5e3079;
 	text-decoration: none;
 }
 /************************************************
@@ -694,7 +694,7 @@ h3.seekertxt span{color: #009c46;}
 	font-size: 18px;
 }
 #map-section .btn {
-	background: #5e2dfa;
+	background: #5e3079;
 	border-radius: 0;
 	color: #fff;
 	border: none;
@@ -1178,18 +1178,18 @@ background:#adb5bd
 	border: medium none;
 }
 .my-message .message {
-	background-color: #007bff;
+	background-color: #5e3079;
 	color: #fff;
 	margin-right: 50px;
 }
 .my-message .message::before {
-	border-left-color: #007bff;
+	border-left-color: #5e3079;
 }
 .my-message .message::before {
 	border-bottom: 10px solid transparent;
 	border-left: 10px solid;
 	border-top: 0 solid transparent;
-	border-left-color: #007bff;
+	border-left-color: #5e3079;
 	content: "";
 	height: 0;
 	position: absolute;
@@ -1220,7 +1220,7 @@ background:#adb5bd
 }
 .chat-form .input-group-prepend .input-group-text {
     -webkit-appearance: none;
-    background: #007bff;
+    background: #5e3079;
     color: #fff;
     border-top-right-radius: 4px;
     border-bottom-right-radius: 4px;
@@ -1337,7 +1337,7 @@ background:#adb5bd
 	padding: 15px 50px;
 	text-transform: capitalize !important;
 	text-align: left;
-	background: #5e2dfa;
+	background: #5e3079;
 	font-family: 'Montserrat', sans-serif;
 	border-radius: 5px;
 }
@@ -1369,7 +1369,7 @@ background:#adb5bd
 }
 .howlist li .iconcircle i {
 	font-size: 48px;
-	color: #17d27c;
+	color: #3d7f29;
 }
 .howlist li h4 {
 	font-size: 24px;
@@ -1411,7 +1411,7 @@ background:#adb5bd
 	border-radius: 5px;
 	box-shadow: 2px 8px 15px rgba(0,0,0,.1);
 }
-.employerList li:hover img{border-color: #5e2dfa;}
+.employerList li:hover img{border-color: #5e3079;}
 .employerList .owl-stage-outer{padding:20px 0 20px 0;}
 .employerList .owl-controls{text-align: center; margin-top: -15px;}
 .employerList .owl-controls .owl-nav i{display: inline-block; background: #333; color: #fff; font-size: 20px; padding: 9px 12px; margin: 0 5px; cursor: pointer;}
@@ -1420,11 +1420,11 @@ background:#adb5bd
 .compnaieslist li .compint{background: #fff; padding:10px; border: 1px solid #e4e4e4;}
 .compnaieslist li .imgwrap{min-height: 240px; max-height: 240px; overflow: hidden; margin-bottom: 10px;}
 .compnaieslist li .imgwrap img{width: 100%;}
-.compnaieslist li:hover .compint{box-shadow: 0 0 10px rgba(0,0,0,0.1); border: 1px solid #5e2dfa;}
-.compnaieslist li h3 a{font-size: 18px; color:#5e2dfa ;}
+.compnaieslist li:hover .compint{box-shadow: 0 0 10px rgba(0,0,0,0.1); border: 1px solid #5e3079;}
+.compnaieslist li h3 a{font-size: 18px; color:#5e3079 ;}
 .compnaieslist li .loctext{margin-bottom: 10px;}
 .compnaieslist li i {
-    color: #5e2dfa;
+    color: #5e3079;
     width: 18px;
     text-align: left;
 }
@@ -1461,7 +1461,7 @@ background:#adb5bd
 	font-weight: 600
 }
 .catelist li a:hover {
-	color: #5e2dfa;
+	color: #5e3079;
 }
 .catelist li a:before {
 	position: absolute;
@@ -1478,15 +1478,15 @@ background:#adb5bd
 /***************************
 		Searh Tabs
 ***************************/
-.tabswrap{border-bottom:3px solid #5e2dfa;}
+.tabswrap{border-bottom:3px solid #5e3079;}
 .tabswrap .nav-tabs{border-bottom: none; float: right;}
 .tabswrap .nav-tabs>li{margin-bottom:0;}
 .tabswrap .nav-tabs>li>a{background:none; border-radius:0; font-size:16px; font-weight:400; color:#666; padding:15px 30px; border: none;}
 
-.tabswrap .nav-tabs>li>a.active, .tabswrap .nav-tabs>li>a.active:focus{background:#5e2dfa; color:#fff; border-color:#5e2dfa; border-radius: 5px 5px 0 0; font-weight:700;}
+.tabswrap .nav-tabs>li>a.active, .tabswrap .nav-tabs>li>a.active:focus{background:#5e3079; color:#fff; border-color:#5e3079; border-radius: 5px 5px 0 0; font-weight:700;}
 .tabswrap .nav-tabs>li.last{float:right;}
 .tabswrap .nav-tabs>li.last a{background:none; font-size:14px; padding:0; margin:0; border:none; margin-top:7px;}
-.tabswrap .nav-tabs>li.last a:hover{border:none; color:#5e2dfa;}
+.tabswrap .nav-tabs>li.last a:hover{border:none; color:#5e3079;}
 
 
 
@@ -1546,7 +1546,7 @@ background:#adb5bd
 }
 .jobslist li .jobint:hover {
 	box-shadow: 0 5px 30px rgba(0,0,0,0.1);
-	border-color: #5e2dfa
+	border-color: #5e3079
 }
 .jobslist li .col-md-7, .jobslist li .col-md-9 {
 	padding-left: 0;
@@ -1560,14 +1560,14 @@ background:#adb5bd
 	font-weight: 700;
 }
 .jobslist li h4 a:hover {
-	color: #5e2dfa;
+	color: #5e3079;
 }
 .jobslist li .company {
 	color: #999;
 	padding: 7px 0
 }
 .jobslist li .company a {
-	color: #5e2dfa;
+	color: #5e3079;
 }
 .jobslist li .jobloc {
 	color: #000;
@@ -1578,15 +1578,15 @@ background:#adb5bd
 .jobslist li .applybtn {
 	background: #fff;
 	display: inline-block;
-	color: #5e2dfa;
+	color: #5e3079;
 	font-weight: 600;
 	padding: 9px 13px;
 	margin-top: 20px;
-	border: 1px solid #5e2dfa;
+	border: 1px solid #5e3079;
 	border-radius: 45px;
 }
 .jobslist li .applybtn:hover {
-	background: #5e2dfa;
+	background: #5e3079;
 	color: #fff;
 	text-decoration: none;
 }
@@ -1613,7 +1613,7 @@ background:#adb5bd
 }
 .viewallbtn a {
 	display: inline-block;
-	background: #5e2dfa;
+	background: #5e3079;
 	color: #fff;
 	font-size: 18px;
 	font-weight: 600;
@@ -1711,15 +1711,15 @@ label.partTime[title="Rotating"] {
 *************************************************/
 .userloginbox{background:url(../images/login-bg.jpg) no-repeat center; background-attachment: fixed; background-size: cover; padding:40px 0 120px 0; text-align: center;}
 .userloginbox .viewallbtn{margin-top:30px;}
-.userloginbox .viewallbtn a{background: #17d27c;}
+.userloginbox .viewallbtn a{background: #3d7f29;}
 .userloginbox .viewallbtn a:hover{background: #333;}
 .userloginbox p{max-width: 770px; margin: 0 auto;}
 
 
 .emploginbox{background:url(../images/login-bg2.jpg) no-repeat center; background-attachment: fixed; background-size: cover; padding:50px 0; text-align: center;}
 .emploginbox .viewallbtn{margin-top:30px;}
-.emploginbox .viewallbtn a{background: #17d27c;}
-.emploginbox .viewallbtn a:hover{background: #fff; color: #17d27c}
+.emploginbox .viewallbtn a{background: #3d7f29;}
+.emploginbox .viewallbtn a:hover{background: #fff; color: #3d7f29}
 .emploginbox p{max-width: 770px; margin: 0 auto;}
 
 
@@ -1765,7 +1765,7 @@ label.partTime[title="Rotating"] {
 .testimonialsList li .clientinfo {
 	font-family: 'Montserrat', sans-serif;
 	font-weight: 600;
-	color: #17d27c;
+	color: #3d7f29;
 	margin-bottom: 15px;
 }
 /************************************************
@@ -1840,7 +1840,7 @@ label.partTime[title="Rotating"] {
 	padding: 0 5px;
 }
 .breadCrumb span {
-	color: #5e2dfa;
+	color: #5e3079;
 	display: inline-block;
 	padding-left: 5px;
 }
@@ -1864,7 +1864,7 @@ label.partTime[title="Rotating"] {
 }
 .pageSearch .searchform{ margin: 0 auto;}
 .pageSearch a.btn {
-	background: #5e2dfa;
+	background: #5e3079;
 	color: #fff;
 	padding: 13px 15px;
 	font-size: 16px;
@@ -1898,7 +1898,7 @@ label.partTime[title="Rotating"] {
 	line-height: 45px;
 }
 .searchform .btn {
-	background:#17d27c;
+	background:#3d7f29;
 	font-size: 16px;
 	color: #fff;
 	padding:14px 20px;
@@ -1913,10 +1913,10 @@ label.partTime[title="Rotating"] {
 
 *************************************************/
 .jobreqbtn{margin-bottom: 20px;}
-.jobreqbtn a{display: block; padding: 10px 20px; text-align:left; margin-bottom: 10px; background: #5e2dfa; color: #fff;}
+.jobreqbtn a{display: block; padding: 10px 20px; text-align:left; margin-bottom: 10px; background: #5e3079; color: #fff;}
 .jobreqbtn a:hover{background: #333; color: #fff;}
 .jobreqbtn a.btn-job-alert-disabled{color: #999!important; border: 1px solid #999; cursor: default; background: none;}
-.jobreqbtn a.btn-job-alert{background: #17d27c; color: #fff;}
+.jobreqbtn a.btn-job-alert{background: #3d7f29; color: #fff;}
 
 
 
@@ -1973,12 +1973,12 @@ label.partTime[title="Rotating"] {
 	top: 2px;
 }
 .sidebar a {
-	color: #5e2dfa;
+	color: #5e3079;
 	display: inline-block;
 	margin-top: 10px;
 }
 .searchnt .btn {
-	background: #5e2dfa;
+	background: #5e3079;
 	display: block;
 	border-radius: 0;
 	width: 100%;
@@ -2016,7 +2016,7 @@ label.partTime[title="Rotating"] {
 }
 .searchList li:hover {
 	box-shadow:3px 8px 10px rgba(0,0,0,0.1);
-	border-bottom-color:#5e2dfa;
+	border-bottom-color:#5e3079;
 }
 .searchList li .jobimg {
 	float: left;
@@ -2052,15 +2052,15 @@ label.partTime[title="Rotating"] {
 	display: block;
 	border-radius: 40px;
 	width: 100%;
-	color: #5e2dfa;
+	color: #5e3079;
 	text-transform: uppercase;
 	font-weight: 700;
 	padding: 10px 15px;
 	text-align: center;
-	border: 1px solid #5e2dfa;
+	border: 1px solid #5e3079;
 }
 .searchList li .listbtn a:hover {
-	background: #5e2dfa;
+	background: #5e3079;
 	color: #fff;
 	text-decoration: none;
 }
@@ -2070,7 +2070,7 @@ label.partTime[title="Rotating"] {
 	margin: 10px 0 0 0;
 }
 .searchList li .cateinfo {
-	color: #5e2dfa;
+	color: #5e3079;
 	margin: 10px 0;
 }
 .searchList li .minsalary {
@@ -2078,7 +2078,7 @@ label.partTime[title="Rotating"] {
 	font-weight: 700;
 	text-align: center;
 	margin-top: 25px;
-	color: #17d27c;
+	color: #3d7f29;
 }
 .searchList li .minsalary span {
 	color: #999;
@@ -2138,7 +2138,7 @@ label.partTime[title="Rotating"] {
 	padding: 30px;
 	border-radius: 5px;
 }
-.companyinfo h3{margin-bottom: 30px; color: #5e2dfa; font-size: 24px;}
+.companyinfo h3{margin-bottom: 30px; color: #5e3079; font-size: 24px;}
 .companyinfo .companylogo {
 	width: 100px;
 	background: #fff;
@@ -2149,14 +2149,14 @@ label.partTime[title="Rotating"] {
 .companyinfo .companylogo img {
 	display: block;
 }
-.companyinfo .ptext{color: #17d27c; padding: 7px 0;}
+.companyinfo .ptext{color: #3d7f29; padding: 7px 0;}
 .companyinfo .title a {
 	font-size: 24px;
 	font-weight: 700;
 	color: #000;
 }
 .companyinfo .opening a {
-	color: #5e2dfa;
+	color: #5e3079;
 }
 .companyoverview{text-align: left;}
 .companyoverview p{color: #555; margin-bottom: 0;}
@@ -2174,7 +2174,7 @@ label.partTime[title="Rotating"] {
 }
 
 .loctext{margin-top: 15px;}
-.loctext i{margin-right: 5px; width: 24px; color: #17d27c;}
+.loctext i{margin-right: 5px; width: 24px; color: #3d7f29;}
 .loctext a{color: #333;}
 
 .job-header .jobinfo .candidateinfo .title {
@@ -2194,7 +2194,7 @@ label.partTime[title="Rotating"] {
 }
 .job-header .jobinfo .candidateinfo .loctext i {
 	width: 20px;
-	color: #5e2dfa;
+	color: #5e3079;
 }
 
 .container {
@@ -2228,11 +2228,11 @@ filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#000000",endCo
 .userlinkstp.applybox{text-align: center; border-top: none; background: #fff; border-radius: 5px; margin-bottom: 30px;}
 .userlinkstp a {
 	margin-left: 10px;
-	color: #17d27c;
+	color: #3d7f29;
 	font-weight: 600;
 	padding: 10px 30px;
 	font-size: 14px;border-radius: 40px;
-	border: 1px solid #17d27c;
+	border: 1px solid #3d7f29;
 	position: relative;
 	z-index: 2
 }
@@ -2241,7 +2241,7 @@ filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#000000",endCo
 	border-color:#e01010;
 }
 .userlinkstp a.apply {
-	background: #17d27c;
+	background: #3d7f29;
 	color: #fff;
 	font-size: 18px;
 }
@@ -2253,7 +2253,7 @@ filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#000000",endCo
 	cursor: not-allowed
 }
 .userlinkstp a:hover {
-	background: #17d27c;
+	background: #3d7f29;
 	color: #fff;
 }
 .userlinkstp a.report:hover {	
@@ -2271,7 +2271,7 @@ filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#000000",endCo
 	margin-right: 7px;
 }
 .cadsocial a:hover {
-	color: #5e2dfa;
+	color: #5e3079;
 }
 .relatedJobs {
 	margin-bottom: 30px;
@@ -2295,18 +2295,18 @@ filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#000000",endCo
 .jobButtons.applybox{text-align: center; border-top: none; background: #fff; border-radius: 5px; margin-bottom: 30px;}
 .jobButtons a {
 	margin-right: 10px;
-	color: #17d27c;
+	color: #3d7f29;
 	font-weight: 600;
 	padding: 10px 30px;
 	font-size: 14px;border-radius: 40px;
-	border: 1px solid #17d27c;
+	border: 1px solid #3d7f29;
 }
 .jobButtons a.report {	
 	color: #e01010;
 	border-color:#e01010;
 }
 .jobButtons a.apply {
-	background: #17d27c;
+	background: #3d7f29;
 	color: #fff;
 	font-size: 18px;
 }
@@ -2318,7 +2318,7 @@ filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#000000",endCo
 	cursor: not-allowed
 }
 .jobButtons a:hover {
-	background: #17d27c;
+	background: #3d7f29;
 	color: #fff;
 }
 .jobButtons a.report:hover {	
@@ -2332,7 +2332,7 @@ filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#000000",endCo
 .job-header .contentbox h3 {
 	font-size: 24px;
 	font-weight: 700;
-	color: #5e2dfa;
+	color: #5e3079;
 	margin-bottom: 10px;
 }
 .job-header .contentbox h3 i, .jobdetail h3 i, .companyinfo h3 i{color: #ccc; margin-right: 5px; font-size: 20px;}
@@ -2361,7 +2361,7 @@ filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#000000",endCo
 .job-header .contentbox ul li:before {
 	content: '\f00c';
 	font-family: 'FontAwesome';
-	color: #17d27c;
+	color: #3d7f29;
 	position: absolute;
 	left: 0;
 }
@@ -2377,7 +2377,7 @@ ul.skillslist{margin-bottom: 0 !important;}
 ul.skillslist li:before{display: none;}
 ul.skillslist li{display: inline-block; padding: 0 !important;}
 ul.skillslist li a{display: inline-block; background: #eee; color: #555; padding: 10px 20px; margin: 5px 10px 5px 0; border-radius: 45px; font-weight: 600; font-size: 14px;}
-ul.skillslist li a:hover{text-decoration: none; background:#17d27c; color: #fff;}
+ul.skillslist li a:hover{text-decoration: none; background:#3d7f29; color: #fff;}
 
 
 
@@ -2400,7 +2400,7 @@ ul.skillslist li a:hover{text-decoration: none; background:#17d27c; color: #fff;
 }
 .jobdetail h3 {
 	font-size: 18px;
-	color: #5e2dfa;
+	color: #5e3079;
 	font-weight: 700;
 }
 .jbdetail {
@@ -2412,7 +2412,7 @@ ul.skillslist li a:hover{text-decoration: none; background:#17d27c; color: #fff;
 }
 .jbdetail li a {
 	display: block;
-	color: #5e2dfa;
+	color: #5e3079;
 	font-weight: 600;
 }
 .jbdetail li span {
@@ -2421,10 +2421,10 @@ ul.skillslist li a:hover{text-decoration: none; background:#17d27c; color: #fff;
 	font-weight: 600;
 }
 .jbdetail li span.permanent {
-	color: #17d27c;
+	color: #3d7f29;
 }
 .jbdetail li span.contract {
-	color: #5e2dfa;
+	color: #5e3079;
 }
 .jbdetail li span.freelance {
 	color: #F07200;
@@ -2454,7 +2454,7 @@ ul.skillslist li a:hover{text-decoration: none; background:#17d27c; color: #fff;
 	margin-top: 30px;
 }
 .educationList li:hover {
-	border-bottom-color: #5e2dfa;
+	border-bottom-color: #5e3079;
 }
 .educationList li:before {
 	display: none;
@@ -2466,7 +2466,7 @@ ul.skillslist li a:hover{text-decoration: none; background:#17d27c; color: #fff;
 .educationList li .date {
 	font-weight: 700;
 	line-height: 18px;
-	color: #17d27c;
+	color: #3d7f29;
 }
 .educationList li h4 {
 	font-size: 18px;
@@ -2491,7 +2491,7 @@ ul.skillslist li a:hover{text-decoration: none; background:#17d27c; color: #fff;
 	margin-top: 30px;
 }
 .experienceList li:hover {
-	border-bottom-color: #5e2dfa;
+	border-bottom-color: #5e3079;
 }
 .experienceList li:before {
 	display: none;
@@ -2639,7 +2639,7 @@ ul.skillslist li a:hover{text-decoration: none; background:#17d27c; color: #fff;
     display: flex
 }
 .contact > span {
-	color: #5e2dfa;
+	color: #5e3079;
 	float: left;
 	font-size: 50px;
 	line-height: 30px;
@@ -2683,7 +2683,7 @@ ul.skillslist li a:hover{text-decoration: none; background:#17d27c; color: #fff;
 	text-align: right;
 }
 .contact-form button {
-	background-color: #5e2dfa;
+	background-color: #5e3079;
 	border: 0 none;
 	color: #fff;
 	display: inline-block;
@@ -2710,7 +2710,7 @@ ul.skillslist li a:hover{text-decoration: none; background:#17d27c; color: #fff;
 .faqs h4 a {
 	padding: 15px 55px 15px 15px;
 	display: block;
-	background: #5e2dfa;
+	background: #5e3079;
 	color: #fff;
 	font-size: 16px;
 	position: relative;
@@ -2725,7 +2725,7 @@ ul.skillslist li a:hover{text-decoration: none; background:#17d27c; color: #fff;
 }
 .faqs h4 .collapsed:hover, .faqs h4 a:hover, .faqs h4 a:active {
 	text-decoration: none;
-	background: #5e2dfa;
+	background: #5e3079;
 	color: #fff;
 }
 .faqs h4 a:before {
@@ -2734,7 +2734,7 @@ ul.skillslist li a:hover{text-decoration: none; background:#17d27c; color: #fff;
 	font-family: 'FontAwesome';
 	width: 30px;
 	padding: 6px 0;
-	color: #5e2dfa;
+	color: #5e3079;
 	position: absolute;
 	right: 15px;
 	top: 8px;
@@ -2796,7 +2796,7 @@ ul.skillslist li a:hover{text-decoration: none; background:#17d27c; color: #fff;
 .formpanel .formrow > label.btn{color: #fff;}
 .formpanel .btn {
 	width: 100%;
-	background: #17d27c;
+	background: #3d7f29;
 	color: #fff;
 	border-radius: 5px;
 	padding: 10px;
@@ -2842,7 +2842,7 @@ ul.skillslist li a:hover{text-decoration: none; background:#17d27c; color: #fff;
 	background: #fff;
 	padding: 50px;
 	border-radius: 10px;
-	border-bottom: 3px solid #17d27c;
+	border-bottom: 3px solid #3d7f29;
 	margin-bottom: 30px;
 }
 .userccount p {
@@ -2910,7 +2910,7 @@ ul.skillslist li a:hover{text-decoration: none; background:#17d27c; color: #fff;
 
 }
 .userbtns .nav-tabs>li a:hover, .userbtns .nav-tabs>li a.active {
-	background: #5e2dfa;
+	background: #5e3079;
 	border: none;
 	color: #fff;
 }
@@ -2919,7 +2919,7 @@ ul.skillslist li a:hover{text-decoration: none; background:#17d27c; color: #fff;
 	height: 0;
 	border-left: 10px solid transparent;
 	border-right: 10px solid transparent;
-	border-top: 10px solid #5e2dfa;
+	border-top: 10px solid #5e3079;
 	content: '';
 	position: absolute;
 	bottom: -10px;
@@ -2929,7 +2929,7 @@ ul.skillslist li a:hover{text-decoration: none; background:#17d27c; color: #fff;
 
 .strippckinfo{background: #fff; padding-top: 20px; padding-right: 30px; margin-bottom: 30px;}
 .pkginfo{padding: 8px 0; border-bottom: 1px solid #eee; color: #777;}
-.pkginfo strong{color: #5e2dfa; font-weight: 700;}
+.pkginfo strong{color: #5e3079; font-weight: 700;}
 
 .tab-content>.active{opacity: 1;}
 .tab-content>.active.show{opacity: 1;}
@@ -2944,13 +2944,13 @@ ul.skillslist li a:hover{text-decoration: none; background:#17d27c; color: #fff;
     margin-bottom:30px;
 }
 .profileban img{width: 100%;}
-.abtuser h4{color: #2166a4; font-size: 30px; font-weight: 700;}
+.abtuser h4{color: #5e3079; font-size: 30px; font-weight: 700;}
 .abtuser h6{color: #444; font-size: 18px; font-weight: 600;}
 
 .uavatar img{display: block;}
 .editbtbn{text-align: right; margin-top: 10px;}
 .editbtbn a{background: #e83f6f; border-radius: 4px; color: #fff; font-size: 16px; padding: 10px 20px; display: inline-block; font-weight: 700;}
-.editbtbn a:hover{background: #2166a4; color: #fff; text-decoration: none;}
+.editbtbn a:hover{background: #5e3079; color: #fff; text-decoration: none;}
 
 .userdata{margin-top: 10px;}
 .userdata li{color: #737373; font-size: 16px;}
@@ -2994,7 +2994,7 @@ ul.skillslist li a:hover{text-decoration: none; background:#17d27c; color: #fff;
 	color: #666;
 }
 .error-msg .btn {
-	background: #5e2dfa;
+	background: #5e3079;
 	color: #fff;
 	margin-top: 30px;
 	border-radius: 0;
@@ -3013,7 +3013,7 @@ ul.skillslist li a:hover{text-decoration: none; background:#17d27c; color: #fff;
 }
 .about-wraper h2 {
 	font-size: 36px;
-	color: #17d27c;
+	color: #3d7f29;
 	font-weight: 700;
 	margin-bottom: 15px;
 }
@@ -3049,7 +3049,7 @@ ul.skillslist li a:hover{text-decoration: none; background:#17d27c; color: #fff;
 	margin-top: 100px;
 }
 .what_we_do .main-heading {
-	color: #17d27c;
+	color: #3d7f29;
 	text-align: center;
 	line-height: 48px;
 	font-size: 36px;
@@ -3077,7 +3077,7 @@ ul.skillslist li a:hover{text-decoration: none; background:#17d27c; color: #fff;
 .whatList li .icon {
 	font-size: 40px;
 	color: #fff;
-	background: #17d27c;
+	background: #3d7f29;
 	width: 80px;
 	height: 80px;
 	text-align: center;
@@ -3147,7 +3147,7 @@ ul.orderlist li:before {
 	padding: 10px 20px;
 	text-align: center;
 	margin-top: 30px;
-	border-top: 5px solid #5e2dfa;
+	border-top: 5px solid #5e3079;
 }
 .four-plan .boxes:hover {
 	    box-shadow: 0px 20px 40px 5px rgb(0 0 0 / 20%);
@@ -3189,7 +3189,7 @@ ul.orderlist li:before {
 	font-weight: bold;
 }
 .order a {
-	background: #5e2dfa;
+	background: #5e3079;
 	border-radius: 5px;
 	padding: 12px 20px;
 	color: #fff;
@@ -3208,7 +3208,7 @@ ul.orderlist li:before {
 }
 .invitereval h3{font-size: 24px;}
 .totalpay{font-size: 18px; padding: 15px 0;}
-.totalpay strong{color:#17d27c; font-weight: 700;}
+.totalpay strong{color:#3d7f29; font-weight: 700;}
 
 .btn2s li{display: inline-block;}
 
@@ -3227,11 +3227,11 @@ ul.orderlist li:before {
 	font-size: 36px;
 	font-weight: bold;
 	display: inline-block;
-	color: #5e2dfa;
+	color: #5e3079;
 }
 
-.four-plan .col-md-4:nth-child(2) .main-plan .plan-price1-2{color: #17d27c;}
-.four-plan .col-md-4:nth-child(2) .boxes{border-top-color:  #17d27c;}
+.four-plan .col-md-4:nth-child(2) .main-plan .plan-price1-2{color: #3d7f29;}
+.four-plan .col-md-4:nth-child(2) .boxes{border-top-color:  #3d7f29;}
 
 .main-plan .plan-price1-3 {
 	font-size: 18px;
@@ -3515,7 +3515,7 @@ ul.orderlist li:before {
 }
 .blogList li .bloginner:hover {
 	box-shadow: 0 0 10px rgba(0,0,0,0.1);
-	border-color: #5e2dfa;
+	border-color: #5e3079;
 }
 .postimg {
 	position: relative;
@@ -3530,9 +3530,9 @@ ul.orderlist li:before {
 	padding: 7px 10px 0 10px;
 	text-align: center;
 	line-height: 20px;
-	background: #5e2dfa;
+	background: #5e3079;
 	letter-spacing: 0.4px;
-	outline: 3px solid #5e2dfa;
+	outline: 3px solid #5e3079;
 	border: 1px solid #fff;
 	position: absolute;
 	left: 14px;
@@ -3545,7 +3545,7 @@ ul.orderlist li:before {
 .post-header h2{margin-top: 15px;}
 .post-header h4 a {
 	font-size: 20px;
-	color: #5e2dfa;
+	color: #5e3079;
 	font-weight: 600;
 	display: block;
 	margin-top:10px;
@@ -3558,14 +3558,14 @@ ul.orderlist li:before {
 	line-height: 24px;
 }
 .postmeta span, .postmeta a {
-	color: #5e2dfa;
+	color: #5e3079;
 }
 .blogList p, .blogGrid li p {
 	line-height: 24px;
 	color: #333;
 }
 .blogList .readmore, .blogGrid .readmore {
-	border-bottom: 1px dotted #00b1f1;
+	border-bottom: 1px dotted #5e3079;
 	display: inline-block;
 	margin-top: 15px;
 	color: #000;
@@ -3574,7 +3574,7 @@ ul.orderlist li:before {
 }
 .blogList .readmore:hover, .blogGrid .readmore:hover {
 	text-decoration: none;
-	color: #00b1f1;
+	color: #5e3079;
 }
 /* =======================
 
@@ -3595,7 +3595,7 @@ ul.orderlist li:before {
 }
 .blogGrid li .int:hover {
 	box-shadow: 0 0 10px rgba(0,0,0,0.1);
-	border-color: #5e2dfa;
+	border-color: #5e3079;
 }
 .blogGrid li .post-header {
 	margin-top: 10px;
@@ -3619,7 +3619,7 @@ blockquote {
 	margin: 20px 0;
 	padding: 20px 20px 20px 60px;
 	position: relative;
-	border: 3px solid #00b1f1;
+	border: 3px solid #5e3079;
 	box-shadow: 0 0 12px rgba(0,0,0,0.2);
 }
 blockquote p {
@@ -3699,7 +3699,7 @@ blockquote:after {
 }
 .comments .media h6 {
 	font-weight: 600;
-	color: #00b1f1;
+	color: #5e3079;
 	font-size: 16px;
 	text-transform: none;
 }
@@ -3715,7 +3715,7 @@ blockquote:after {
 	right: 0;
 }
 .comments .btn.raply:hover {
-	background: #00b1f1;
+	background: #5e3079;
 	color: #fff;
 }
 .comments .media a img {
@@ -3749,7 +3749,7 @@ blockquote:after {
 	height: 150px;
 }
 .commnetsfrm .btn {
-	background: #00b1f1;
+	background: #5e3079;
 	color: #fff;
 	font-weight: 700;
 	margin-top: 20px;
@@ -3798,11 +3798,11 @@ blockquote:after {
 	font-family: 'FontAwesome';
 	position: absolute;
 	left: 0px;
-	color: #17d27c;
+	color: #3d7f29;
 	font-size: 12px;
 }
 .categories li a:hover {
-	color: #17d27c;
+	color: #3d7f29;
 }
 /*Archives*/
 
@@ -3834,7 +3834,7 @@ blockquote:after {
 	transition: all 0.4s ease-in-out;
 }
 .archive li a:hover span {
-	background: #5e2dfa;
+	background: #5e3079;
 	color: #fff;
 }
 /*Popular Posts*/
@@ -3866,7 +3866,7 @@ blockquote:after {
 .papu-post .media-heading {
 	display: inline-block;
 	width: 100%;
-	color: #00b1f1;
+	color: #5e3079;
 	margin-top: 0px;
 	line-height: 20px;
 }
@@ -3894,8 +3894,8 @@ blockquote:after {
 	text-transform: uppercase;
 }
 .tags a:hover {
-	border: 1px solid #5e2dfa;
-	background: #5e2dfa;
+	border: 1px solid #5e3079;
+	background: #5e3079;
 	color: #fff;
 	text-decoration: none;
 }
@@ -3934,7 +3934,7 @@ blockquote:after {
 }
 
 .usernavdash li a:hover {
-	color: #5e2dfa;
+	color: #5e3079;
 	text-decoration: none;
 }
 .usernavdash li i {
@@ -3957,7 +3957,7 @@ blockquote:after {
 .profbox h3 a i{font-size: 14px; margin-right: 5px;}
 
 .recomndjobs li{border-bottom: 1px solid #e8e8e8; padding: 10px 0; font-size: 14px;}
-.recomndjobs li h4 a{display: block; color: #2166a4; font-size: 16px; font-weight: 600;}
+.recomndjobs li h4 a{display: block; color: #5e3079; font-size: 16px; font-weight: 600;}
 .recomndjobs li p{margin-bottom: 0;color: #828282;}
 .recomndjobs li:last-child{border-bottom: none; padding-bottom: 0;}
 .recomndjobs li:after{clear: both; content: ''; display: table;}
@@ -3982,7 +3982,7 @@ blockquote:after {
 .profilestat li h6 {
 	font-size: 30px;
 	font-weight: 600;
-	color: #5e2dfa;
+	color: #5e3079;
 	margin-bottom: 10px;
 }
 .profilestat li h6 span {
@@ -4011,17 +4011,17 @@ blockquote:after {
 	font-weight: 700;
 }
 .instoretxt .currency strong {
-	color: #5e2dfa;
+	color: #5e3079;
 }
 .instoretxt strong {
 	font-weight: 700;
-	color: #5e2dfa;
+	color: #5e3079;
 }
 .instoretxt a {
 	font-size: 18px;
 	display: inline-block;
 	padding: 9px 20px;
-	background: #5e2dfa;
+	background: #5e3079;
 	color: #fff;
 	margin: 0 5px;
 }
@@ -4182,7 +4182,7 @@ blockquote:after {
 
 .subscribe {
 	padding: 30px 0;
-	background-color: #17d27c;
+	background-color: #3d7f29;
 }
 .subscribe h6 {
 	font-size: 30px;
@@ -4323,7 +4323,7 @@ blockquote:after {
 	margin-right: 7px;
 }
 .footerWrap .quicklinks li a:hover {
-	color: #5e2dfa;
+	color: #5e3079;
 	text-decoration: none;
 }
 .copyright {
