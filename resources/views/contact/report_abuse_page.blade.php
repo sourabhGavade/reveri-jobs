@@ -12,7 +12,7 @@
         @include('flash::message')
         <div class="row">
             <div class="col-md-8 col-md-offset-2">
-                <div class="userccount"> {!! Form::open(array('method' => 'post', 'route' => ['report.abuse', $slug])) !!}
+                <div class="userccount"> {!! Form::open(array('method' => 'post', 'data-recaptcha-action' => 'report_abuse', 'route' => ['report.abuse', $slug])) !!}
                     <div class="formpanel"> 
                         <!-- Ad Information -->
                         <h5>{{__('Report Abuse')}}</h5>            
@@ -40,7 +40,7 @@
                             </div>
                             <div class="col-md-12">
                                 <div class="formrow{{ $errors->has('g-recaptcha-response') ? ' has-error' : '' }}">
-                                    {!! app('captcha')->display() !!}
+                                    <input type="hidden" name="g-recaptcha-response" value="">
                                     @if ($errors->has('g-recaptcha-response')) <span class="help-block"> <strong>{{ $errors->first('g-recaptcha-response') }}</strong> </span> @endif
                                 </div>
                             </div>
@@ -53,5 +53,6 @@
         </div>
     </div>
 </div>
+@include('includes.recaptcha_v3')
 @include('includes.footer')
 @endsection

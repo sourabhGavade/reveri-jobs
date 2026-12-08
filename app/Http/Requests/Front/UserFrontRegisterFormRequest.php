@@ -5,6 +5,7 @@ namespace App\Http\Requests\Front;
 use Auth;
 use App\Http\Requests\Request;
 use App\Rules\CheckDisposableEmail;
+use App\Rules\RecaptchaV3;
 
 class UserFrontRegisterFormRequest extends Request
 {
@@ -33,7 +34,7 @@ class UserFrontRegisterFormRequest extends Request
             'mobile_num' => ['required', 'regex:/^[6-9]\d{9}$/', 'unique:users,mobile_num'],
             'password' => 'required|confirmed|min:8|max:50',
             'terms_of_use' => 'required',
-            'g-recaptcha-response' => 'required|captcha',
+            'g-recaptcha-response' => ['required', new RecaptchaV3('candidate_signup')],
         ];
     }
 
@@ -51,7 +52,6 @@ class UserFrontRegisterFormRequest extends Request
             'password.min' => __('The password must be at least 8 characters long'),
             'terms_of_use.required' => __('Please accept terms of use'),
             'g-recaptcha-response.required' => __('Please verify that you are not a robot'),
-            'g-recaptcha-response.captcha' => __('Captcha error! try again later or contact site admin'),
         ];
     }
 

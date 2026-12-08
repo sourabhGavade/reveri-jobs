@@ -5,6 +5,7 @@ namespace App\Http\Requests\Front;
 use Auth;
 use App\Http\Requests\Request;
 use App\Rules\CheckDisposableEmail;
+use App\Rules\RecaptchaV3;
 
 class CompanyFrontRegisterFormRequest extends Request
 {
@@ -31,7 +32,7 @@ class CompanyFrontRegisterFormRequest extends Request
             'email' => ['required', 'email', 'max:100', 'unique:users,email',new CheckDisposableEmail()],
             'password' => 'required|confirmed|min:6|max:50',
             'terms_of_use' => 'required',
-            //'g-recaptcha-response' => 'required|captcha',
+            'g-recaptcha-response' => ['required', new RecaptchaV3('employer_signup')],
         ];
     }
 
@@ -45,8 +46,7 @@ class CompanyFrontRegisterFormRequest extends Request
             'password.required' => __('Password is required'),
             'password.min' => __('The password should be more than 3 characters long'),
             'terms_of_use.required' => __('Please accept terms of use'),
-            //'g-recaptcha-response.required' => __('Please verify that you are not a robot'),
-            //'g-recaptcha-response.captcha' => __('Captcha error! try again later or contact site admin'),
+            'g-recaptcha-response.required' => __('Please verify that you are not a robot'),
         ];
     }
 

@@ -59,6 +59,7 @@ class CustomConfigServiceProvider extends ServiceProvider
                 'sitekey' => $settings->nocaptcha_sitekey,
                 'secret' => $settings->nocaptcha_secret,
                 'options' => ['timeout' => 2.0,],
+                'score' => (float) env('RECAPTCHA_MIN_SCORE', 0.5), // reCAPTCHA v3 minimum score (App\Rules\RecaptchaV3)
             ];
             $this->app['config']['services'] = array_merge($this->app['config']['services'] ?? [], [ // merge: keep config/services.php entries (google_analytics)
                 'facebook' => [

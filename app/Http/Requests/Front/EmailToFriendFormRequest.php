@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Front;
 
 use App\Http\Requests\Request;
+use App\Rules\RecaptchaV3;
 
 class EmailToFriendFormRequest extends Request
 {
@@ -30,7 +31,7 @@ class EmailToFriendFormRequest extends Request
             'your_name' => 'required|max:100',
             'your_email' => 'required|email|max:100',
             'job_url' => 'required|url',
-            'g-recaptcha-response' => 'required|captcha',
+            'g-recaptcha-response' => ['required', new RecaptchaV3('email_to_friend')],
         ];
     }
 
@@ -45,6 +46,7 @@ class EmailToFriendFormRequest extends Request
             'your_email.email' => __('Your Valid e-mail address is required'),
             'job_url.required' => __('Job url is required'),
             'job_url.url' => __('Job url must be a valid URL'),
+            'g-recaptcha-response.required' => __('Please verify that you are not a robot'),
         ];
     }
 

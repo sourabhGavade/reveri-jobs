@@ -33,7 +33,7 @@
 
                         <div id="candidate" role="tabpanel" aria-labelledby="candidate_btn" class="formpanel{{ $userType == 'candidate' ? '' : ' d-none' }}">
 
-                            <form class="form-horizontal candidate_form" method="POST" action="{{ route('register') }}">
+                            <form class="form-horizontal candidate_form" method="POST" data-recaptcha-action="candidate_signup" action="{{ route('register') }}">
 
                                 {{ csrf_field() }}
 
@@ -125,14 +125,12 @@
                                         <strong style="color:red;font-weight:600;">{{ $errors->first('terms_of_use') }}</strong>
                                     </div>
                                 @endif
-                                <div class="row justify-content-center">
-                                    <div class="my-3">{!! NoCaptcha::display() !!}</div>
+                                <input type="hidden" name="g-recaptcha-response" value="">
                                 @if ($errors->has('g-recaptcha-response'))
                                     <div class="help-block mb-3">
                                         <strong style="color:red;font-weight:600;">{{ $errors->first('g-recaptcha-response') }}</strong>
                                     </div>
                                 @endif
-                                </div>
                              
 
                                 <input type="submit" class="btn" id="candidate_form" value="{{__('Register')}}">
@@ -143,7 +141,7 @@
 
                         <div id="employer" role="tabpanel" aria-labelledby="employer_btn" class="formpanel{{ $userType == 'employer' ? '' : ' d-none' }}">
 
-                            <form class="form-horizontal employer_form" method="POST" action="{{ route('company.register') }}">
+                            <form class="form-horizontal employer_form" method="POST" data-recaptcha-action="employer_signup" action="{{ route('company.register') }}">
 
                                 {{ csrf_field() }}
 
@@ -230,9 +228,12 @@
                                     </div>
                                 @endif
                                 
-                                <div class="row justify-content-center">
-                                    <div id="recaptcha-container1" class="my-3"></div>
-                                </div>
+                                <input type="hidden" name="g-recaptcha-response" value="">
+                                @if ($errors->has('g-recaptcha-response'))
+                                    <div class="help-block mb-3">
+                                        <strong style="color:red;font-weight:600;">{{ $errors->first('g-recaptcha-response') }}</strong>
+                                    </div>
+                                @endif
                             
 
                                 <input type="submit" id="employer_form" class="btn" value="{{__('Register')}}">
@@ -261,64 +262,9 @@
 
 </div>
 
+@include('includes.recaptcha_v3')
 @push('scripts')
-    <script src="https://www.gstatic.com/firebasejs/6.0.2/firebase.js"></script>
     <script>
-        function recaptchaCallback(type) {
-            if(type == 'emp')
-            {
-                $('#employer_form').removeAttr('disabled');
-            }else{
-                $('#candidate_form').removeAttr('disabled');
-            }
-        };
-        
-        function resetRecaptcha(type)
-        {
-            recaptchaVerifier.reset();
-            if(type == 'emp')
-            {
-                $('#employer_form').attr('disabled',true);
-            }else{
-                $('#candidate_form').attr('disabled',true);
-            }
-        }
-        
-        function render(type) {
-            if(type == 'emp')
-            {
-                window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container1', {
-                  'size': 'normal',
-                  'callback': function(response) {
-                    recaptchaCallback(type);
-                  },
-                  'expired-callback': function() {
-                    resetRecaptcha(type);
-                  }
-                });
-            }else{
-                window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', {
-                  'size': 'normal',
-                  'callback': function(response) {
-                    recaptchaCallback(type);
-                  },
-                  'expired-callback': function() {
-                    resetRecaptcha(type);
-                  }
-                });
-            }
-            recaptchaVerifier.render();
-        }
-        const firebaseConfig = {
-            apiKey: "AIzaSyDxAkrf3so0wyN4M-aQKNR7b_UdVu7fxEk",
-            authDomain: "reveri-jobs.firebaseapp.com",
-            projectId: "reveri-jobs",
-            storageBucket: "reveri-jobs.appspot.com",
-            messagingSenderId: "662173118444",
-            appId: "1:662173118444:web:ea6e9f97374e673c7c9ac9",
-            measurementId: "G-6T98T17FVJ"
-        };
-        firebase.initializeApp(firebaseConfig);
         function showPassword(type,confirm)
         {
             if(confirm == 'normal')
@@ -364,14 +310,8 @@
         }
         
         // Bound before DOM ready so the initial tab (fired by the partial) is caught too.
-        var employerCaptchaRendered = false;
         $(document).on('usertype:change', function (e, type) {
-            if (type === 'candidate') {
-                window.gtag && gtag('event', 'view_candidate_signup');
-            } else if (!employerCaptchaRendered) {
-                employerCaptchaRendered = true;
-                render('emp');
-            }
+            if (type === 'candidate') window.gtag && gtag('event', 'view_candidate_signup');
         });
     </script>
 @endpush

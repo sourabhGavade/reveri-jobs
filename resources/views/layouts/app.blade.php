@@ -100,7 +100,6 @@ if (!isset($seo)) {
     <script type="text/javascript" src="{{ asset('/') }}admin_assets/formClass.js"></script>
     <script type="text/javascript" src="{{ asset('/') }}admin_assets/toastr.min.js"></script>
 
-    {!! NoCaptcha::renderJs() !!}
     @stack('scripts')
     <!-- Custom js -->
     <script src="{{asset('/')}}js/script.js"></script>

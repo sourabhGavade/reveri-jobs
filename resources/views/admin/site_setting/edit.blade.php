@@ -39,7 +39,7 @@ $direction = MiscHelper::getLangDirection($lang);
                             <li class=""> <a href="#paymentGateways" data-toggle="tab" aria-expanded="false"> Payment Gateways </a> </li>
                             <li class=""> <a href="#homePageSlider" data-toggle="tab" aria-expanded="false"> Home Page Slider </a> </li>
                             <li class=""> <a href="#mailChimp" data-toggle="tab" aria-expanded="false"> Mail Chimp </a> </li>              
-                            <li class=""> <a href="#terms" data-toggle="tab" aria-expanded="false"> Terms & Conditions </a> </li>              
+                            <li class=""> <a href="#terms_tab" data-toggle="tab" aria-expanded="false"> Terms & Conditions </a> </li>              
                         </ul>
                         {!! Form::model($siteSetting, array('method' => 'put', 'route' => array('update.site.setting'), 'class' => 'form', 'files'=>true)) !!}
                         <div class="tab-content">              
@@ -52,7 +52,7 @@ $direction = MiscHelper::getLangDirection($lang);
                             <div class="tab-pane fade" id="paymentGateways"> @include('admin.site_setting.forms.paymentGatewaysSetting_form') </div>
                             <div class="tab-pane fade" id="homePageSlider"> @include('admin.site_setting.forms.homePageSliderSetting_form') </div>
                             <div class="tab-pane fade" id="mailChimp"> @include('admin.site_setting.forms.mailChimpSetting_form') </div>
-                            <div class="tab-pane fade" id="terms"> @include('admin.site_setting.forms.terms_form') </div>
+                            <div class="tab-pane fade" id="terms_tab"> @include('admin.site_setting.forms.terms_form') </div>
                         </div>
                         <div class="form-actions">
                             {!! Form::button('Update <i class="fa fa-arrow-circle-right" aria-hidden="true"></i>', array('class'=>'btn btn-large btn-primary', 'type'=>'submit')) !!}

@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Front;
 
 use App\Http\Requests\Request;
+use App\Rules\RecaptchaV3;
 
 class ReportAbuseCompanyFormRequest extends Request
 {
@@ -28,7 +29,7 @@ class ReportAbuseCompanyFormRequest extends Request
             'your_name' => 'required|max:100',
             'your_email' => 'required|email|max:100',
             'company_url' => 'required|url|max:230',
-            'g-recaptcha-response' => 'required|captcha',
+            'g-recaptcha-response' => ['required', new RecaptchaV3('report_abuse_company')],
         ];
     }
 
@@ -41,7 +42,6 @@ class ReportAbuseCompanyFormRequest extends Request
             'company_url.required' => __('Company url is required'),
             'company_url.url' => __('Company url must be a valid URL'),
             'g-recaptcha-response.required' => __('Please verify that you are not a robot'),
-            'g-recaptcha-response.captcha' => __('Captcha error! try again later'),
         ];
     }
 
